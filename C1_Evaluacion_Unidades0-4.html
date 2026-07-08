@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C.1 — Quiz: Units 0–4 | MESi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+:root {
+  --mesi-sage:#C6E09F; --mesi-mint:#48BB8D; --mesi-forest:#296B4E; --mesi-green:#156C38;
+  --mesi-deep:#01722A; --mesi-dark:#163029;
+  --mesi-white:#FFFFFF; --mesi-gray:#E8EBE9; --mesi-ink:#1A1A1A; --mesi-muted:#6B7B73; --mesi-band:#EAF3DF;
+  --mesi-display:"Poppins","Montserrat",Calibri,Arial,sans-serif;
+  --mesi-body:"Source Sans 3",Calibri,Arial,Helvetica,sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin:0; color:var(--mesi-ink); background:var(--mesi-white);
+  font-family:var(--mesi-body); font-size:16px; line-height:1.6; }
+
+.mesi-header { display:flex; align-items:center; gap:.75rem;
+  padding:.9rem 1.5rem; border-bottom:2px solid var(--mesi-forest); background:var(--mesi-white); }
+.mesi-header svg { height:32px; width:auto; color:var(--mesi-green); }
+.mesi-header .tag { font-family:var(--mesi-display); font-weight:600; color:var(--mesi-muted); font-size:.85rem; letter-spacing:.02em; }
+
+.mesi-cover { background:var(--mesi-green); color:var(--mesi-white); padding:3rem 1.5rem 2.5rem; }
+.mesi-cover-inner { max-width:74ch; margin:0 auto; }
+.mesi-cover .eyebrow { font-family:var(--mesi-display); font-weight:700; letter-spacing:.04em;
+  font-size:.95rem; text-transform:uppercase; margin:0 0 .8rem; opacity:.9; }
+.mesi-cover h1 { font-family:var(--mesi-display); color:var(--mesi-white); font-size:2.1rem;
+  font-weight:700; margin:0 0 .6rem; line-height:1.2; }
+.mesi-cover p.sub { margin:0; font-size:1.05rem; opacity:.92; max-width:60ch; }
+.mesi-cover .rule { height:2px; width:100px; background:var(--mesi-mint); border:0; margin:1.6rem 0 1.4rem; }
+.mesi-cover .meta { display:flex; gap:2rem; flex-wrap:wrap; font-family:var(--mesi-display); font-size:.92rem; }
+.mesi-cover .meta strong { display:block; font-weight:600; }
+.mesi-cover .meta span.label { display:block; opacity:.75; font-weight:400; font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; }
+
+.mesi-wrap { max-width:74ch; margin:0 auto; padding:2rem 1.5rem 3rem; }
+
+.mesi-note { background:var(--mesi-band); border-left:4px solid var(--mesi-green);
+  padding:1rem 1.2rem; border-radius:4px; color:var(--mesi-dark); margin-bottom:2rem; font-size:.95rem; }
+.mesi-note strong { color:var(--mesi-deep); }
+
+.q-card { border:1px solid var(--mesi-gray); border-radius:8px; padding:1.3rem 1.4rem 1.1rem;
+  margin-bottom:1.1rem; background:var(--mesi-white); }
+.q-card .q-num { font-family:var(--mesi-display); font-weight:700; color:var(--mesi-green);
+  font-size:.85rem; letter-spacing:.03em; text-transform:uppercase; margin-bottom:.35rem; }
+.q-card .q-unit { color:var(--mesi-muted); font-weight:400; text-transform:none; letter-spacing:0; }
+.q-card .q-text { font-size:1.05rem; font-weight:600; color:var(--mesi-ink); margin-bottom:.9rem; }
+
+.opt { display:flex; align-items:flex-start; gap:.6rem; padding:.55rem .7rem; border-radius:6px;
+  cursor:pointer; margin-bottom:.4rem; border:1px solid transparent; transition:background .15s; }
+.opt:hover { background:var(--mesi-band); }
+.opt input { margin-top:.3rem; accent-color:var(--mesi-green); flex-shrink:0; }
+.opt label { cursor:pointer; }
+
+.q-card.correct { border-color:var(--mesi-mint); background:#F3FBF7; }
+.q-card.incorrect { border-color:#C97B63; background:#FBF3F0; }
+.q-card .verdict { font-family:var(--mesi-display); font-weight:700; font-size:.85rem;
+  margin-top:.7rem; padding-top:.7rem; border-top:1px dashed var(--mesi-gray); }
+.q-card.correct .verdict { color:var(--mesi-deep); }
+.q-card.incorrect .verdict { color:#A84C33; }
+.q-card .explain { font-size:.92rem; color:var(--mesi-muted); margin-top:.4rem; }
+.q-card.locked .opt { cursor:default; }
+.q-card.locked .opt:hover { background:none; }
+.q-card.locked .opt.chosen-correct { background:var(--mesi-sage); }
+.q-card.locked .opt.chosen-incorrect { background:#F3D8CE; }
+.q-card.locked .opt.reveal-correct { background:var(--mesi-band); }
+
+#submitBtn { display:block; width:100%; font-family:var(--mesi-display); font-weight:600;
+  font-size:1.05rem; color:#fff; background:var(--mesi-green); border:none; border-radius:6px;
+  padding:.9rem; cursor:pointer; margin-top:1.4rem; transition:background .15s; }
+#submitBtn:hover { background:var(--mesi-deep); }
+#submitBtn:disabled { background:var(--mesi-muted); cursor:not-allowed; }
+
+#resultBox { display:none; margin-top:2rem; border-radius:8px; padding:1.6rem 1.6rem 1.4rem;
+  background:var(--mesi-dark); color:#fff; text-align:center; }
+#resultBox h2 { font-family:var(--mesi-display); color:#fff; margin:0 0 .3rem; font-size:1.7rem; }
+#resultBox .score-line { font-size:1.1rem; margin-bottom:.5rem; }
+#resultBox .band { font-size:.95rem; opacity:.9; max-width:50ch; margin:0 auto; }
+#retryBtn { font-family:var(--mesi-display); font-weight:600; font-size:.9rem; color:var(--mesi-dark);
+  background:var(--mesi-mint); border:none; border-radius:6px; padding:.55rem 1.1rem; cursor:pointer;
+  margin-top:1rem; }
+
+.mesi-footer { background:var(--mesi-dark); color:#fff; padding:1.3rem 1.5rem; font-size:.85rem;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+.mesi-footer a { color:var(--mesi-sage); text-decoration:none; }
+.mesi-footer a:hover { text-decoration:underline; }
+
+@media (max-width:520px) {
+  .mesi-cover h1 { font-size:1.6rem; }
+  .mesi-cover .meta { gap:1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="mesi-header">
+  <svg viewBox="0 0 340 110" role="img" aria-label="MESi">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="55" cy="55" r="42"/>
+      <polygon points="55,17 88,38 80,77 30,77 22,38"/>
+      <polygon points="55,40 69,51 64,68 46,68 41,51"/>
+      <line x1="55" y1="17" x2="55" y2="40"/>
+      <line x1="88" y1="38" x2="69" y2="51"/>
+      <line x1="80" y1="77" x2="64" y2="68"/>
+      <line x1="30" y1="77" x2="46" y2="68"/>
+      <line x1="22" y1="38" x2="41" y2="51"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="55" cy="17" r="3.4"/><circle cx="88" cy="38" r="3.4"/>
+      <circle cx="80" cy="77" r="3.4"/><circle cx="30" cy="77" r="3.4"/>
+      <circle cx="22" cy="38" r="3.4"/>
+      <circle cx="55" cy="40" r="3"/><circle cx="69" cy="51" r="3"/>
+      <circle cx="64" cy="68" r="3"/><circle cx="46" cy="68" r="3"/>
+      <circle cx="41" cy="51" r="3"/>
+    </g>
+    <text x="118" y="72" font-family="Poppins, Montserrat, Calibri, Arial, sans-serif"
+          font-weight="700" font-size="58" letter-spacing="-1" fill="currentColor">MESi</text>
+  </svg>
+  <span class="tag">IIEP · UBA · CONICET</span>
+</header>
+
+<section class="mesi-cover">
+  <div class="mesi-cover-inner">
+    <p class="eyebrow">Introductory Training in Input-Output Analysis — C.1</p>
+    <h1>Evaluación: Units 0–4</h1>
+    <p class="sub">A 15-question self-graded quiz covering economic modelling fundamentals, IO tables and SAMs, reading IO/SAM data, multipliers &amp; linkages, and footprint / shock-simulation applications.</p>
+    <hr class="rule">
+    <div class="meta">
+      <div><span class="label">Questions</span><strong>15</strong></div>
+      <div><span class="label">Coverage</span><strong>Units 0 – 4</strong></div>
+      <div><span class="label">Format</span><strong>Multiple choice</strong></div>
+      <div><span class="label">Passing score</span><strong>60% (9/15)</strong></div>
+    </div>
+  </div>
+</section>
+
+<main class="mesi-wrap">
+  <div class="mesi-note">
+    <strong>Instructions.</strong> Answer all 15 questions, then click <em>Submit quiz</em> at the bottom. Your score and per-question feedback (with the correct answer and a short explanation) will appear immediately. Nothing is sent anywhere — all grading happens in your browser.
+  </div>
+
+  <form id="quizForm"></form>
+
+  <button id="submitBtn" type="button">Submit quiz</button>
+
+  <div id="resultBox">
+    <h2 id="scoreHeading"></h2>
+    <div class="score-line" id="scoreLine"></div>
+    <div class="band" id="scoreBand"></div>
+    <button id="retryBtn" type="button">Retry quiz</button>
+  </div>
+</main>
+
+<footer class="mesi-footer">
+  <span>MESi — Modelos Económicos de Simulación · IIEP UBA-CONICET</span>
+  <a href="https://iiep.economicas.uba.ar/mesi/" target="_blank" rel="noopener">iiep.economicas.uba.ar/mesi/</a>
+</footer>
+
+<script>
+const QUESTIONS = [
+  {
+    unit: "Unit 0",
+    q: "According to Unit 0, what is an economic model?",
+    options: [
+      "An exact digital replica of the entire economy, including every transaction",
+      "A simplified representation of the world, built through equations or data, used to answer questions data alone cannot answer",
+      "A forecasting algorithm that works equally well for any policy question",
+      "A dataset compiled by international organizations for annual reporting"
+    ],
+    correct: 1,
+    explain: "A model is useful precisely because it simplifies — like a subway map, it leaves out most detail to focus on what matters for the question at hand."
+  },
+  {
+    unit: "Unit 0",
+    q: "A government asks: “What will Country X's food security situation look like in 2035 if current trends continue?” Which of the four modelling needs does this represent?",
+    options: ["Simulating", "Optimizing", "Projecting", "Forecasting"],
+    correct: 2,
+    explain: "Projecting asks what the world will look like years from now under current trends (e.g., FAO's SOFI report). Forecasting is short-term; simulating asks “what is the impact of X”; optimizing asks “what mix achieves a goal.”"
+  },
+  {
+    unit: "Unit 0",
+    q: "A policy reduces undernourishment from 15% to 12%, but under a rigorous counterfactual, the rate would have fallen to 10% without the policy anyway. What is the correct interpretation?",
+    options: [
+      "The policy was a clear success since undernourishment fell",
+      "This is impossible to interpret without more data",
+      "Compared to the counterfactual, the policy actually worsened outcomes relative to what would have happened anyway",
+      "The 15%-to-12% change alone proves the policy caused the improvement"
+    ],
+    correct: 2,
+    explain: "This is the classic projection-vs-assessment trap: a favorable trend (today vs. tomorrow) can hide a negative causal effect (this world vs. the counterfactual world)."
+  },
+  {
+    unit: "Unit 1",
+    q: "What is the fundamental accounting identity that every IO table must satisfy for each sector?",
+    options: [
+      "Total exports must equal total imports",
+      "Value added must equal zero",
+      "Total output measured from the demand side (row total) must equal total output measured from the cost side (column total)",
+      "Household income must equal government spending"
+    ],
+    correct: 2,
+    explain: "For every sector, everything produced (row total) must equal everything spent producing it (column total) — supply equals demand."
+  },
+  {
+    unit: "Unit 1",
+    q: "What is the key difference between an Input-Output table and a Social Accounting Matrix (SAM)?",
+    options: [
+      "The IO table only covers agriculture, while the SAM covers all sectors",
+      "The SAM extends the IO table by adding households, government, the rest of the world, and investment, capturing the full circular flow of income and spending",
+      "The IO table includes distributional detail across household types, which the SAM does not",
+      "There is no meaningful difference; the terms are interchangeable"
+    ],
+    correct: 1,
+    explain: "The IO table shows only inter-sector transactions (“inside the factory”); the SAM adds all institutions and their income/spending flows (“the full economy”)."
+  },
+  {
+    unit: "Unit 1",
+    q: "What is the “golden rule” that governs a SAM?",
+    options: [
+      "Every column must have the same number of entries as every row",
+      "For every agent, total income must equal total spending (row sum = column sum)",
+      "The government account must always be balanced independently of all others",
+      "Exports must always exceed imports"
+    ],
+    correct: 1,
+    explain: "This golden rule ensures the table is internally consistent — every monetary flow is accounted for, and if something doesn't balance, there is an error somewhere."
+  },
+  {
+    unit: "Unit 2",
+    q: "In an IO table, if you read across a sector's row, what are you learning?",
+    options: [
+      "What the sector buys as inputs, i.e., its suppliers",
+      "The sector's total tax burden",
+      "Where the sector's output goes, i.e., its customers",
+      "The sector's value-added share"
+    ],
+    correct: 2,
+    explain: "Rows show sales / customers. Columns show purchases / suppliers — that is the fundamental navigation of an IO table."
+  },
+  {
+    unit: "Unit 2",
+    q: "In Unit 2's example, Agriculture's value added is 40% of its output, while Manufacturing's is only 25%. What does this suggest?",
+    options: [
+      "Manufacturing is a smaller sector overall than Agriculture",
+      "Agriculture is more dependent on imported inputs than Manufacturing",
+      "Agriculture is more self-sufficient / labor- or land-intensive, while Manufacturing relies more heavily on purchased intermediate inputs",
+      "Both sectors have an identical production structure"
+    ],
+    correct: 2,
+    explain: "A higher value-added share means more of a sector's output is direct income (wages, profits) rather than purchases from other sectors."
+  },
+  {
+    unit: "Unit 2",
+    q: "According to Unit 2's tips for navigating a large real-world IO table (30–100+ sectors), what should you look at first?",
+    options: [
+      "The largest off-diagonal entry, before anything else",
+      "The row and column totals, to gauge the size of each sector",
+      "The government account",
+      "The exact GDP figure, ignoring the sectoral detail"
+    ],
+    correct: 1,
+    explain: "Start with totals to see which sectors are big or small — that framing guides everything else, before checking consistency, the diagonal, key linkages, and shares."
+  },
+  {
+    unit: "Unit 3",
+    q: "How are a sector's technical coefficients computed?",
+    options: [
+      "By dividing each entry in a sector's column by that sector's total output",
+      "By dividing GDP by total population",
+      "By summing all rows of the IO table",
+      "By multiplying the sector's exports by its import share"
+    ],
+    correct: 0,
+    explain: "Technical coefficients are the sector's “input recipe” — each input divided by total output, so the coefficients in a column sum to one."
+  },
+  {
+    unit: "Unit 3",
+    q: "What is the key insight behind the concept of a multiplier, as illustrated by the “ripple effect” of a road-building shock?",
+    options: [
+      "The direct effect of a shock is always larger than the total effect",
+      "Multipliers only apply to the agriculture sector",
+      "The total effect of a shock (direct + all indirect rounds) is always larger than the direct effect alone",
+      "Multipliers are only meaningful when prices are held constant across all sectors"
+    ],
+    correct: 2,
+    explain: "A shock ripples through supplier after supplier; the multiplier sums all these rounds into one number, and the total is always larger than the direct effect."
+  },
+  {
+    unit: "Unit 3",
+    q: "A sector has strong linkages both as a buyer (backward) and as a seller (forward). How is it classified, and what is the policy implication?",
+    options: [
+      "It is a “strategic sector” that should be protected but not prioritized for growth",
+      "It is an “independent sector” with limited economy-wide effects",
+      "It is a “key sector,” a hub whose growth or decline propagates through the whole economy in all directions",
+      "It is a “driving sector” useful mainly for stimulus programs"
+    ],
+    correct: 2,
+    explain: "Top-right quadrant of the backward/forward linkage grid = key sector, the hub of the economy — maximum spillovers in all directions."
+  },
+  {
+    unit: "Unit 4",
+    q: "What is the difference between a sector's multiplier and its “footprint”?",
+    options: [
+      "They are the same concept, just different names",
+      "The multiplier is the impact per dollar of demand; the footprint is the actual total impact at the sector's current level of activity, obtained by multiplying the multiplier by actual output",
+      "The footprint only applies to environmental impacts, never to jobs or income",
+      "The multiplier can only be computed for agriculture"
+    ],
+    correct: 1,
+    explain: "The multiplier tells you the impact per dollar; the footprint tells you the actual total impact right now, given the sector's real level of activity."
+  },
+  {
+    unit: "Unit 4",
+    q: "A government's $100 million road project has an output multiplier of 1.60, a GDP multiplier of 0.86, and an import leakage of 0.14. What is the resulting GDP impact?",
+    options: ["$100 million", "$160 million", "$86 million", "$14 million"],
+    correct: 2,
+    explain: "GDP impact = shock × GDP multiplier = $100M × 0.86 = $86M."
+  },
+  {
+    unit: "Unit 4",
+    q: "According to Unit 4, what is a key limitation of standard IO analysis?",
+    options: [
+      "It cannot be used for any policy comparison",
+      "It requires more data than any other economic method",
+      "It assumes fixed technical coefficients, with no substitution between inputs and no price changes — reasonable for small short-run shocks but not for large structural changes",
+      "It only works for high-income countries"
+    ],
+    correct: 2,
+    explain: "IO analysis gives a fast, transparent first-order (often upper-bound) estimate; for large structural changes, it should be complemented with CGE models."
+  }
+];
+
+const form = document.getElementById('quizForm');
+QUESTIONS.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.id = 'card' + i;
+  const optsHtml = item.options.map((opt, j) => `
+    <div class="opt" data-idx="${j}">
+      <input type="radio" name="q${i}" id="q${i}o${j}" value="${j}">
+      <label for="q${i}o${j}">${opt}</label>
+    </div>`).join('');
+  card.innerHTML = `
+    <div class="q-num">Question ${i + 1} of 15 <span class="q-unit">— ${item.unit}</span></div>
+    <div class="q-text">${item.q}</div>
+    ${optsHtml}
+    <div class="verdict" style="display:none"></div>
+    <div class="explain" style="display:none">${item.explain}</div>
+  `;
+  form.appendChild(card);
+});
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  let unanswered = [];
+  QUESTIONS.forEach((_, i) => {
+    if (!form.querySelector(`input[name="q${i}"]:checked`)) unanswered.push(i + 1);
+  });
+  if (unanswered.length) {
+    alert('Please answer all questions before submitting. Missing: Q' + unanswered.join(', Q'));
+    return;
+  }
+
+  let score = 0;
+  QUESTIONS.forEach((item, i) => {
+    const card = document.getElementById('card' + i);
+    const chosen = parseInt(form.querySelector(`input[name="q${i}"]:checked`).value, 10);
+    const isCorrect = chosen === item.correct;
+    if (isCorrect) score++;
+    card.classList.add('locked', isCorrect ? 'correct' : 'incorrect');
+    card.querySelectorAll('.opt').forEach(opt => {
+      const idx = parseInt(opt.dataset.idx, 10);
+      opt.querySelector('input').disabled = true;
+      if (idx === chosen && isCorrect) opt.classList.add('chosen-correct');
+      if (idx === chosen && !isCorrect) opt.classList.add('chosen-incorrect');
+      if (idx === item.correct && !isCorrect) opt.classList.add('reveal-correct');
+    });
+    const verdict = card.querySelector('.verdict');
+    verdict.style.display = 'block';
+    verdict.textContent = isCorrect ? '✓ Correct' : `✗ Incorrect — correct answer: ${item.options[item.correct]}`;
+    card.querySelector('.explain').style.display = 'block';
+  });
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = 'Quiz submitted';
+  const resultBox = document.getElementById('resultBox');
+  resultBox.style.display = 'block';
+  document.getElementById('scoreHeading').textContent = `${score} / ${QUESTIONS.length}`;
+  document.getElementById('scoreLine').textContent = `Score: ${pct}%  ${pct >= 60 ? '— Passing' : '— Below passing (60%)'}`;
+  let band;
+  if (pct >= 90) band = "Excellent command of the material across all five units.";
+  else if (pct >= 75) band = "Strong understanding, with a few concepts worth revisiting.";
+  else if (pct >= 60) band = "Passing — review the missed topics above before moving on.";
+  else band = "Below passing — we recommend re-watching the relevant unit(s) and retaking the quiz.";
+  document.getElementById('scoreBand').textContent = band;
+  if (typeof resultBox.scrollIntoView === 'function') {
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+
+document.getElementById('retryBtn').addEventListener('click', () => location.reload());
+</script>
+
+</body>
+</html>
